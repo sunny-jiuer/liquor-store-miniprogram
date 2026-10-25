@@ -1,0 +1,5 @@
+.order-tabs { white-space: nowrap; padding: 16rpx 24rpx; background: #FFFCF6; border-bottom: 1rpx solid #EDE7DA; }
+.tab-item { display: inline-block; padding: 14rpx 24rpx; font-size: 24rpx; color: #8A8478; }
+.tab-item.active { color: #183326; font-weight: 650; }
+.order-card { margin: 18rpx 28rpx; }
+.order-thumb { width: 56rpx; height: 56rpx; border-radius: 10rpx; margin-right: 14rpx; flex-shrink: 0; }

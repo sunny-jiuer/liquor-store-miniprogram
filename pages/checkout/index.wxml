@@ -1,0 +1,123 @@
+<nav-bar show-back theme="light" title="确认订单"></nav-bar>
+<view class="page page-with-footer">
+  <view class="checkout-tabs">
+    <view class="tab {{deliveryType === 'delivery' ? 'active' : ''}} {{bizStatus && !bizStatus.isOpen ? 'disabled' : ''}}" data-type="delivery" bindtap="onSwitchType">同城配送</view>
+    <view class="tab {{deliveryType === 'selfpickup' ? 'active' : ''}}" data-type="selfpickup" bindtap="onSwitchType">到店自提</view>
+  </view>
+
+  <view class="card checkout-card" wx:if="{{deliveryType === 'delivery'}}">
+    <view class="cell press" bindtap="onSelectAddress">
+      <text class="cell-label">送至</text>
+      <view class="flex1" style="margin-left:16rpx">
+        <view wx:if="{{address}}">
+          <view class="addr-name">{{address.name}} {{address.phone}}</view>
+          <view class="addr-detail small muted">{{address.detail}}</view>
+        </view>
+        <text class="muted" wx:else>请选择收货地址</text>
+      </view>
+      <view class="chevron"></view>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="cell">
+      <text class="cell-label">运费</text>
+      <view class="flex1 cell-value">{{freightLabel}}</view>
+    </view>
+    <view class="cell" wx:if="{{nightFee > 0}}">
+      <text class="cell-label">夜间服务费</text>
+      <view class="flex1 cell-value">+¥{{nightFee}}</view>
+    </view>
+    <view class="cell">
+      <text class="cell-label">预计</text>
+      <view class="flex1 cell-value">现在下单，约 {{estimatedMinutes}} 分钟送达</view>
+    </view>
+  </view>
+
+  <view class="card checkout-card" wx:if="{{deliveryType === 'selfpickup'}}">
+    <view class="cell">
+      <text class="cell-label">自提时间</text>
+      <view class="flex1 cell-value" wx:if="{{pickupSlots.length}}">
+        <picker mode="selector" range="{{pickupSlots}}" range-key="label" value="{{pickupLabel}}" bindchange="onPickupTimeChange">
+          <view class="row">
+            <text>{{pickupLabel}}</text>
+            <view class="chevron" style="margin-left:12rpx"></view>
+          </view>
+        </picker>
+      </view>
+      <view class="flex1 cell-value muted" wx:else>暂无可用时段</view>
+    </view>
+    <view class="cell">
+      <text class="cell-label">运费</text>
+      <view class="flex1 cell-value" style="color:#1F7A3B">免运费</view>
+    </view>
+  </view>
+
+  <view class="card checkout-card">
+    <view class="cell">
+      <text class="cell-label">商品清单</text>
+      <view class="flex1 cell-value">{{items.length}} 件商品 ¥{{goodsAmount}}</view>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="item-row" wx:for="{{items}}" wx:key="skuId">
+      <text class="flex1">{{item.product.name}}（{{item.sku.name}}）×{{item.qty}}</text>
+      <text class="price" style="font-size:26rpx">¥{{item.amountText}}</text>
+    </view>
+  </view>
+
+  <view class="card checkout-card">
+    <view class="cell press" bindtap="onSelectCoupon">
+      <text class="cell-label">优惠券</text>
+      <view class="flex1 cell-value row">
+        <text>{{couponLabel}}</text>
+        <view class="chevron" style="margin-left:12rpx"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card checkout-card">
+    <view class="cell press" bindtap="onToggleInvoice">
+      <text class="cell-label">发票</text>
+      <view class="flex1 cell-value row">
+        <text>{{invoiceEnabled ? '电子普票' : '不开发票'}}</text>
+        <view class="chevron" style="margin-left:12rpx"></view>
+      </view>
+    </view>
+    <view class="invoice-form" wx:if="{{invoiceEnabled}}">
+      <input class="inv-input" placeholder="发票抬头（公司全称或个人）" value="{{invoiceData.title}}" data-field="title" bindinput="onInvoiceChange"></input>
+      <input class="inv-input" placeholder="税号（个人可不填）" value="{{invoiceData.taxNo}}" data-field="taxNo" bindinput="onInvoiceChange"></input>
+      <input class="inv-input" placeholder="接收邮箱" type="text" value="{{invoiceData.email}}" data-field="email" bindinput="onInvoiceChange"></input>
+    </view>
+  </view>
+
+  <view class="card checkout-card">
+    <view class="cell">
+      <text class="cell-label">备注</text>
+      <input class="flex1 cell-value" placeholder="放门口、电话联系等" maxlength="50" value="{{remark}}" bindinput="onRemarkInput" style="text-align:right"></input>
+    </view>
+  </view>
+
+  <view class="age-check" bindtap="onAgeCheck">
+    <view class="check-circle {{ageChecked ? 'checked' : ''}}">
+      <text class="check-mark" wx:if="{{ageChecked}}">✓</text>
+    </view>
+    <text class="age-text">本人已年满18周岁，所购酒类用于自身合法用途</text>
+  </view>
+</view>
+
+<view class="fixed-footer">
+  <view class="row between">
+    <view>
+      <view class="row">
+        <text class="muted small">实付 </text>
+        <view class="price">
+          <text class="symbol">¥</text>
+          <text class="integer">{{payAmount}}</text>
+        </view>
+      </view>
+      <view class="small muted">商品¥{{goodsAmount}}{{freightAmount > 0 ? ' + 运费¥' + freightAmount : ''}}{{nightFee > 0 ? ' + 夜间¥' + nightFee : ''}}{{couponDiscount > 0 ? ' - 优惠¥' + couponDiscount : ''}}</view>
+    </view>
+    <view class="btn-primary press {{submitting ? 'disabled' : ''}}" style="padding:0 64rpx" bindtap="onSubmit">
+      <text wx:if="{{!submitting}}">提交订单</text>
+      <text wx:else>提交中...</text>
+    </view>
+  </view>
+</view>

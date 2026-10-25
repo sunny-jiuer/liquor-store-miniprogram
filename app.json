@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/category/index",
+    "pages/cart/index",
+    "pages/profile/index",
+    "pages/search/index",
+    "pages/product/index",
+    "pages/checkout/index",
+    "pages/pay-result/index",
+    "pages/orders/index",
+    "pages/order-detail/index",
+    "pages/address/index",
+    "pages/address-edit/index",
+    "pages/coupons/index",
+    "pages/invoices/index",
+    "pages/about/index",
+    "pages/agreement/index",
+    "pages/privacy/index",
+    "pages/admin/index",
+    "pages/admin/orders/index",
+    "pages/admin/orders/detail/index",
+    "pages/admin/products/index",
+    "pages/admin/settings/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#F5F0E6",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8A8478",
+    "selectedColor": "#183326",
+    "backgroundColor": "#FFFCF6",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/category/index",
+        "text": "分类"
+      },
+      {
+        "pagePath": "pages/cart/index",
+        "text": "购物车"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

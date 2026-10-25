@@ -1,0 +1,86 @@
+<nav-bar show-back theme="light" title="商品库存"></nav-bar>
+<view class="page">
+  <view class="search-wrap">
+    <view class="search-line">
+      <input class="search-input" placeholder="搜索商品名称或品牌" value="{{keywords}}" bindinput="onKeywordInput"></input>
+      <view class="add-btn press" bindtap="onOpenAdd">新增</view>
+    </view>
+  </view>
+
+  <view class="card form-card" wx:if="{{adding}}">
+    <view class="form-row">
+      <text class="form-label">商品名称</text>
+      <input class="form-input" placeholder="如 剑南春 水晶剑" value="{{form.name}}" data-field="name" bindinput="onFormInput"></input>
+    </view>
+    <view class="form-row">
+      <text class="form-label">品牌</text>
+      <input class="form-input" placeholder="如 剑南春" value="{{form.brand}}" data-field="brand" bindinput="onFormInput"></input>
+    </view>
+    <view class="form-row">
+      <text class="form-label">副标题</text>
+      <input class="form-input" placeholder="如 52度 500ml" value="{{form.subtitle}}" data-field="subtitle" bindinput="onFormInput"></input>
+    </view>
+    <view class="form-row">
+      <text class="form-label">分类</text>
+      <picker style="flex:1" range="{{categoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker-value">{{categoryNames[categoryIndex]}} ›</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text class="form-label">规格名称</text>
+      <input class="form-input" placeholder="如 单瓶 500ml" value="{{form.specName}}" data-field="specName" bindinput="onFormInput"></input>
+    </view>
+    <view class="form-row">
+      <text class="form-label">售价</text>
+      <input class="form-input" type="digit" placeholder="0.00" value="{{form.price}}" data-field="price" bindinput="onFormInput"></input>
+    </view>
+    <view class="form-row">
+      <text class="form-label">划线价</text>
+      <input class="form-input" type="digit" placeholder="选填，需高于售价" value="{{form.linePrice}}" data-field="linePrice" bindinput="onFormInput"></input>
+    </view>
+    <view class="form-row">
+      <text class="form-label">初始库存</text>
+      <input class="form-input" type="number" placeholder="0" value="{{form.stockTotal}}" data-field="stockTotal" bindinput="onFormInput"></input>
+    </view>
+    <view class="form-actions">
+      <view class="btn-mini press" bindtap="onCloseAdd">取消</view>
+      <view class="btn-mini primary press" bindtap="onSaveProduct">保存并上架</view>
+    </view>
+  </view>
+
+  <view class="list">
+    <view class="product-card" wx:for="{{products}}" wx:key="id">
+      <view class="product-head">
+        <image class="product-img" src="{{item.image}}" mode="aspectFill" data-id="{{item.id}}" bindtap="onTapProduct"></image>
+        <view class="flex1" style="margin-left:20rpx">
+          <view class="product-name" data-id="{{item.id}}" bindtap="onTapProduct">{{item.name}}</view>
+          <view class="product-sub">{{item.brand ? item.brand + ' · ' : ''}}{{item.subtitle}}</view>
+          <view class="product-sub">{{item.priceRangeText}} · 月售 {{item.monthlySales}}</view>
+        </view>
+        <view class="sale-switch">
+          <switch checked="{{item.onSale}}" color="#183326" data-id="{{item.id}}" bindchange="onToggleSale"></switch>
+          <view class="tiny muted">{{item.statusLabel}}</view>
+        </view>
+      </view>
+
+      <view class="spec-row" wx:for="{{item.specs}}" wx:for-item="sku" wx:key="id">
+        <view class="spec-name">
+          {{sku.name}}
+          <text class="stock-hint {{sku.low ? 'low' : ''}}">可用 {{sku.available}} 件</text>
+        </view>
+        <view class="spec-controls">
+          <view class="mini-field">
+            <text class="mini-symbol">¥</text>
+            <input class="mini-input" type="digit" value="{{sku.priceText}}" data-product="{{item.id}}" data-sku="{{sku.id}}" data-field="price" bindblur="onSkuBlur"></input>
+          </view>
+          <view class="mini-field">
+            <text class="mini-symbol">存</text>
+            <input class="mini-input" type="number" value="{{sku.stockTotal}}" data-product="{{item.id}}" data-sku="{{sku.id}}" data-field="stockTotal" bindblur="onSkuBlur"></input>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <empty-state wx:if="{{!products.length}}" icon="货" text="没有找到商品" sub="换个关键词试试"></empty-state>
+</view>

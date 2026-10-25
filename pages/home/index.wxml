@@ -1,0 +1,80 @@
+<nav-bar theme="dark" title="巷里酒仓"></nav-bar>
+<view class="outer">
+  <view class="hero">
+    <view class="hero-top row between">
+      <view class="flex1 row press" bindtap="onTapAddress">
+        <text class="hero-addr">送至 望京西园</text>
+        <view class="chevron hero-chevron"></view>
+      </view>
+      <view class="hero-state" wx:if="{{bizStatus}}">
+        <view class="dot {{bizStatus.isOpen ? '' : 'closed'}}"></view>
+        <text>{{bizStatus.statusText}}</text>
+        <text class="hero-minutes" wx:if="{{bizStatus.isOpen && bizStatus.estimateMinutes}}"> · 预计{{bizStatus.estimateMinutes}}分钟</text>
+      </view>
+    </view>
+    <view class="hero-slogan">
+      <text>今晚想喝的，</text>
+      <text class="hero-hl">30 分钟送到桌</text>
+    </view>
+    <view class="hero-search" bindtap="onTapSearch">
+      <text class="hero-search-icon">搜</text>
+      <text class="hero-search-text">搜白酒 / 啤酒 / 红酒</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="cat-scroll">
+      <view class="cat-item" wx:for="{{categories}}" wx:key="id" data-id="{{item.id}}" bindtap="onTapCategory">
+        <view class="cat-icon" style="background:{{item.color}}">{{item.icon}}</view>
+        <text class="cat-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <swiper class="banner-swiper" wx:if="{{banners.length}}" indicator-dots indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#FFF" autoplay circular interval="4000">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <view class="banner-card" style="background:{{item.accent}}" data-category="{{item.categoryId}}" bindtap="onTapBanner">
+        <view class="banner-text">
+          <text class="banner-title">{{item.title}}</text>
+          <text class="banner-sub">{{item.subtitle}}</text>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <view class="section" wx:if="{{hotProducts.length}}">
+    <view class="section-head">
+      <view>
+        <view class="section-title">街坊热买</view>
+        <view class="section-sub">周边买得最多的好酒</view>
+      </view>
+      <text class="section-more press" bindtap="onTapCategory">查看全部 ›</text>
+    </view>
+    <scroll-view class="hot-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="hot-list">
+        <view class="hot-item" wx:for="{{hotProducts}}" wx:key="id" wx:for-item="p" bindtap="onTapProduct" data-id="{{p.id}}">
+          <view class="hot-img-wrap" style="background:{{p.accent || '#F0E8D8'}}">
+            <image class="hot-img" src="{{p.image}}" mode="aspectFill" lazy-load></image>
+            <view class="hot-rank">{{index + 1}}</view>
+          </view>
+          <view class="hot-name">{{p.shortName}}</view>
+          <view class="hot-price">
+            <text class="symbol">¥</text><text class="integer">{{p.minPrice}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">精选好酒</view>
+    </view>
+    <view class="product-grid">
+      <view class="grid-item" wx:for="{{products}}" wx:key="id">
+        <product-card product="{{item}}" mode="grid" bind:cartchange="onCartChange"></product-card>
+      </view>
+    </view>
+    <view class="center muted small" style="padding:30rpx 0">—— 底线 ——</view>
+  </view>
+</view>

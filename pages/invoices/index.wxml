@@ -1,0 +1,19 @@
+<nav-bar show-back theme="light" title="发票记录"></nav-bar>
+<view class="page">
+  <view class="notice">电子普票由门店在 7 个工作日内开具并发送至申请邮箱，开票金额为订单实付金额。</view>
+
+  <view class="card invoice-card" wx:for="{{invoices}}" wx:key="id" data-id="{{item.orderId}}" bindtap="onTapInvoice">
+    <view class="row between">
+      <text class="bold">{{item.title}}</text>
+      <text class="tag {{item.status === 'pending' ? '' : 'tag-soft'}}">{{item.statusText}}</text>
+    </view>
+    <view class="small muted" style="margin-top:10rpx">订单号 {{item.orderNo}}</view>
+    <view class="small muted">邮箱 {{item.email || '未填写'}}</view>
+    <view class="row between" style="margin-top:14rpx">
+      <text class="tiny muted">{{item.timeText}}</text>
+      <text class="price bold">¥{{item.amountText}}</text>
+    </view>
+  </view>
+
+  <empty-state wx:if="{{!invoices.length}}" icon="票" text="暂无发票申请" sub="下单时勾选「开发票」即可申请"></empty-state>
+</view>

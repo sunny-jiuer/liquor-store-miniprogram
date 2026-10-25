@@ -1,0 +1,11 @@
+.notice {
+  padding: 20rpx 32rpx;
+  color: #8A8478;
+  font-size: 23rpx;
+  line-height: 1.6;
+}
+
+.invoice-card {
+  margin: 16rpx 28rpx;
+  padding: 26rpx 28rpx;
+}

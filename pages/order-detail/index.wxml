@@ -1,0 +1,53 @@
+<nav-bar show-back theme="light" title="订单详情"></nav-bar>
+<view class="page" wx:if="{{order}}">
+  <view class="card" style="margin:18rpx 28rpx;padding:28rpx">
+    <view class="row between">
+      <text class="bold">{{order.statusMeta.label}}</text>
+      <text class="small muted">{{order.orderNo}}</text>
+    </view>
+    <view class="divider" style="margin:20rpx 0"></view>
+    <view class="timeline">
+      <view class="tl-step" wx:for="{{order.progress}}" wx:key="index">
+        <view class="tl-dot {{index === order.progress.length - 1 ? 'active' : ''}}"></view>
+        <view class="tl-content">
+          <text class="tl-label">{{item.label}}</text>
+          <text class="small muted">{{item.timeText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" style="margin:18rpx 28rpx;padding:28rpx">
+    <view class="bold" style="margin-bottom:14rpx">商品信息</view>
+    <view class="row" wx:for="{{order.items}}" wx:key="skuId" wx:for-item="li" style="margin-bottom:14rpx">
+      <image class="detail-thumb" src="{{li.image}}" mode="aspectFill"></image>
+      <view class="flex1">
+        <text class="small">{{li.name}}（{{li.skuName}}）×{{li.qty}}</text>
+        <text class="small muted">¥{{li.price * li.qty}}</text>
+      </view>
+    </view>
+    <view class="divider" style="margin:12rpx 0"></view>
+    <view class="row between">
+      <text>实付</text>
+      <text class="price bold">¥{{order.payAmount}}</text>
+    </view>
+  </view>
+
+  <view class="card" style="margin:18rpx 28rpx;padding:28rpx" wx:if="{{order.address}}">
+    <view class="bold" style="margin-bottom:10rpx">配送信息</view>
+    <text class="small">{{order.address.name}} {{order.addressPhoneMasked}}</text>
+    <text class="small muted">{{order.address.detail}}</text>
+  </view>
+
+  <view class="card" style="margin:18rpx 28rpx;padding:28rpx" wx:if="{{order.pickupCode}}">
+    <view class="bold">取货码</view>
+    <view class="center" style="margin:20rpx 0">
+      <text style="font-size:56rpx;font-weight:700;letter-spacing:10rpx;color:#183326">{{order.pickupCode}}</text>
+    </view>
+    <view class="btn-outline press" bindtap="onCopyCode">复制取货码</view>
+  </view>
+
+  <view class="row" style="justify-content:center;gap:24rpx;padding:30rpx 28rpx 60rpx">
+    <view class="btn-outline press" bindtap="onCallStore">联系门店</view>
+  </view>
+</view>

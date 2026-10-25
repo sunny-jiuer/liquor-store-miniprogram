@@ -1,0 +1,140 @@
+@import "../admin.wxss";
+
+.search-wrap {
+  padding: 22rpx 28rpx;
+  background: #FFFCF6;
+  border-bottom: 1rpx solid #EFE6D5;
+}
+
+.search-line {
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 76rpx;
+  padding: 0 26rpx;
+  border-radius: 38rpx;
+  background: #F5F0E6;
+  font-size: 25rpx;
+}
+
+.add-btn {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 0 30rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  border-radius: 38rpx;
+  background: #183326;
+  color: #FFF9EC;
+  font-size: 25rpx;
+}
+
+.picker-value {
+  font-size: 26rpx;
+  color: #183326;
+  text-align: right;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20rpx 28rpx;
+}
+
+.list {
+  padding: 22rpx 28rpx 60rpx;
+}
+
+.product-card {
+  margin-bottom: 18rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #EFE6D5;
+}
+
+.product-head {
+  display: flex;
+  align-items: flex-start;
+}
+
+.product-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 16rpx;
+}
+
+.product-name {
+  font-size: 28rpx;
+  font-weight: 650;
+  color: #183326;
+}
+
+.product-sub {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: #8A8478;
+}
+
+.sale-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 10rpx;
+}
+
+.spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #F3ECDD;
+}
+
+.spec-name {
+  flex: 1;
+  font-size: 24rpx;
+  color: #4E5B52;
+}
+
+.stock-hint {
+  margin-left: 10rpx;
+  font-size: 21rpx;
+  color: #8FA897;
+}
+
+.stock-hint.low {
+  color: #B46B46;
+}
+
+.spec-controls {
+  display: flex;
+  align-items: center;
+}
+
+.mini-field {
+  display: flex;
+  align-items: center;
+  height: 64rpx;
+  margin-left: 12rpx;
+  padding: 0 14rpx;
+  border-radius: 12rpx;
+  background: #F7F1E4;
+}
+
+.mini-symbol {
+  margin-right: 6rpx;
+  font-size: 21rpx;
+  color: #8A8478;
+}
+
+.mini-input {
+  width: 96rpx;
+  font-size: 24rpx;
+  text-align: right;
+}

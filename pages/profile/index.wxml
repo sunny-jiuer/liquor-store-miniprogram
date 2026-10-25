@@ -1,0 +1,123 @@
+<nav-bar theme="dark" title="我的"></nav-bar>
+<view class="page page-with-tabbar">
+  <view class="profile-hero">
+    <view class="row">
+      <view class="avatar">酒</view>
+      <view class="flex1" style="margin-left:22rpx">
+        <view class="nickname">{{user.nickname}}</view>
+        <view class="phone">{{phoneMasked}}</view>
+      </view>
+      <view class="btn-edit press" bindtap="onEditProfile">编辑</view>
+    </view>
+    <view class="hero-meta row between">
+      <text>{{greeting}}</text>
+      <text wx:if="{{bizStatus}}">{{bizStatus.statusText}} · {{bizStatus.intervalLabel}}</text>
+    </view>
+  </view>
+
+  <view class="card edit-card" wx:if="{{editing}}">
+    <view class="cell">
+      <text class="cell-label">昵称</text>
+      <input class="flex1 cell-value" placeholder="昵称" value="{{draft.nickname}}" data-field="nickname" bindinput="onDraftInput"></input>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="cell">
+      <text class="cell-label">手机号</text>
+      <input class="flex1 cell-value" type="number" maxlength="11" placeholder="用于配送联系" value="{{draft.phone}}" data-field="phone" bindinput="onDraftInput"></input>
+    </view>
+    <view class="row" style="gap:18rpx;padding:0 28rpx 24rpx">
+      <view class="btn-outline press flex1" bindtap="onCancelEdit">取消</view>
+      <view class="btn-primary press flex1" style="height:76rpx" bindtap="onSaveProfile">保存</view>
+    </view>
+  </view>
+
+  <view class="card order-panel">
+    <view class="row between" style="padding:24rpx 28rpx 10rpx">
+      <text class="bold">我的订单</text>
+      <text class="small muted press" data-status="" bindtap="onTapOrders">全部订单 ›</text>
+    </view>
+    <view class="order-grid">
+      <view class="order-entry press" data-status="pending_payment" bindtap="onTapOrders">
+        <view class="entry-icon">待</view>
+        <view class="entry-label">待付款</view>
+        <view class="entry-badge" wx:if="{{counts.pendingPayment}}">{{counts.pendingPayment}}</view>
+      </view>
+      <view class="order-entry press" data-status="pending_accept" bindtap="onTapOrders">
+        <view class="entry-icon">接</view>
+        <view class="entry-label">待接单</view>
+        <view class="entry-badge" wx:if="{{counts.pendingAccept}}">{{counts.pendingAccept}}</view>
+      </view>
+      <view class="order-entry press" data-status="preparing" bindtap="onTapOrders">
+        <view class="entry-icon">备</view>
+        <view class="entry-label">备货中</view>
+        <view class="entry-badge" wx:if="{{counts.preparing}}">{{counts.preparing}}</view>
+      </view>
+      <view class="order-entry press" data-status="delivering" bindtap="onTapOrders">
+        <view class="entry-icon">送</view>
+        <view class="entry-label">配送中</view>
+        <view class="entry-badge" wx:if="{{counts.delivering}}">{{counts.delivering}}</view>
+      </view>
+      <view class="order-entry press" data-status="ready_pickup" bindtap="onTapOrders">
+        <view class="entry-icon">取</view>
+        <view class="entry-label">待自提</view>
+        <view class="entry-badge" wx:if="{{counts.readyPickup}}">{{counts.readyPickup}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card link-card">
+    <view class="cell press" bindtap="onTapCoupons">
+      <text class="cell-label">我的优惠券</text>
+      <view class="flex1 cell-value">{{couponCount}} 张可用</view>
+      <view class="chevron"></view>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="cell press" bindtap="onTapAddress">
+      <text class="cell-label">收货地址</text>
+      <view class="flex1 cell-value">{{addressCount}} 个地址</view>
+      <view class="chevron"></view>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="cell press" bindtap="onTapInvoices">
+      <text class="cell-label">发票记录</text>
+      <view class="flex1 cell-value">{{invoiceCount ? invoiceCount + ' 张待开' : '暂无申请'}}</view>
+      <view class="chevron"></view>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="cell press" bindtap="onCallStore">
+      <text class="cell-label">联系客服</text>
+      <view class="flex1 cell-value">{{serviceTimeText}} · 拨打电话</view>
+      <view class="chevron"></view>
+    </view>
+  </view>
+
+  <view class="card link-card">
+    <view class="cell press" bindtap="onTapAbout">
+      <text class="cell-label">关于门店与资质公示</text>
+      <view class="chevron"></view>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="cell press" bindtap="onTapAgreement">
+      <text class="cell-label">用户协议</text>
+      <view class="chevron"></view>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="cell press" bindtap="onTapPrivacy">
+      <text class="cell-label">隐私政策</text>
+      <view class="chevron"></view>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="cell press" bindtap="onTapAdmin">
+      <text class="cell-label">商家管理</text>
+      <view class="flex1 cell-value">接单 / 商品 / 设置</view>
+      <view class="chevron"></view>
+    </view>
+  </view>
+
+  <view class="row center" style="padding:20rpx 0">
+    <text class="tiny muted press" bindtap="onResetData">重置演示数据</text>
+  </view>
+  <view class="center" style="padding:0 0 40rpx">
+    <text class="tiny muted">过量饮酒 有害健康 · 未成年人禁止购买酒类</text>
+  </view>
+</view>

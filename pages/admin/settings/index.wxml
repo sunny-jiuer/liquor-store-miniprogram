@@ -1,0 +1,113 @@
+<nav-bar show-back theme="light" title="门店设置"></nav-bar>
+<view class="page page-with-footer">
+  <view class="card form-card">
+    <view class="form-head">门店信息</view>
+    <view class="form-row">
+      <text class="form-label">门店名称</text>
+      <input class="form-input" value="{{form.storeName}}" data-field="storeName" bindinput="onInput" placeholder="门店名称"></input>
+    </view>
+    <view class="form-row">
+      <text class="form-label">门店地址</text>
+      <input class="form-input" value="{{form.address}}" data-field="address" bindinput="onInput" placeholder="用于顾客导航与自提"></input>
+    </view>
+    <view class="form-row">
+      <text class="form-label">联系电话</text>
+      <input class="form-input" type="text" value="{{form.phone}}" data-field="phone" bindinput="onInput" placeholder="顾客联系与客服电话"></input>
+    </view>
+  </view>
+
+  <view class="card form-card">
+    <view class="form-head">营业设置</view>
+    <view class="form-row">
+      <text class="form-label">开始营业</text>
+      <picker mode="time" value="{{openStartText}}" data-field="openStartText" bindchange="onTimeChange">
+        <view class="form-input">{{openStartText}}</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text class="form-label">结束营业</text>
+      <picker mode="time" value="{{openEndText}}" data-field="openEndText" bindchange="onTimeChange">
+        <view class="form-input">{{openEndText}}<text class="form-unit" wx:if="{{openEndNextDay}}">次日</text></view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text class="form-label">暂停接单</text>
+      <view class="flex1" style="text-align:right">
+        <switch checked="{{form.paused}}" color="#B46B46" bindchange="onTogglePaused"></switch>
+      </view>
+    </view>
+    <view class="form-tip">结束时间早于开始时间时按次日计算；营业日统计从开始营业到次日结束。</view>
+  </view>
+
+  <view class="card form-card">
+    <view class="form-head">配送设置</view>
+    <view class="form-row">
+      <text class="form-label">配送半径</text>
+      <input class="form-input" type="digit" value="{{form.deliveryRadiusKm}}" data-field="deliveryRadiusKm" bindinput="onNumberInput"></input>
+      <text class="form-unit">公里</text>
+    </view>
+    <view class="form-row">
+      <text class="form-label">起送金额</text>
+      <input class="form-input" type="digit" value="{{form.minOrder}}" data-field="minOrder" bindinput="onNumberInput"></input>
+      <text class="form-unit">元</text>
+    </view>
+    <view class="form-row">
+      <text class="form-label">配送费</text>
+      <input class="form-input" type="digit" value="{{form.deliveryFee}}" data-field="deliveryFee" bindinput="onNumberInput"></input>
+      <text class="form-unit">元</text>
+    </view>
+    <view class="form-row">
+      <text class="form-label">免配送费门槛</text>
+      <input class="form-input" type="digit" value="{{form.freeDeliveryThreshold}}" data-field="freeDeliveryThreshold" bindinput="onNumberInput"></input>
+      <text class="form-unit">元</text>
+    </view>
+    <view class="form-row">
+      <text class="form-label">夜间费</text>
+      <view class="flex1" style="text-align:right">
+        <switch checked="{{form.nightFeeEnabled}}" color="#183326" bindchange="onToggleNightFee"></switch>
+      </view>
+    </view>
+    <view class="form-row" wx:if="{{form.nightFeeEnabled}}">
+      <text class="form-label">夜间费金额</text>
+      <input class="form-input" type="digit" value="{{form.nightFee}}" data-field="nightFee" bindinput="onNumberInput"></input>
+      <text class="form-unit">元</text>
+    </view>
+    <view class="form-row" wx:if="{{form.nightFeeEnabled}}">
+      <text class="form-label">夜间开始</text>
+      <picker mode="time" value="{{nightStartText}}" data-field="nightStartText" bindchange="onTimeChange">
+        <view class="form-input">{{nightStartText}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card form-card">
+    <view class="form-head">客服设置</view>
+    <view class="form-row">
+      <text class="form-label">客服开始</text>
+      <picker mode="time" value="{{serviceStartText}}" data-field="serviceStartText" bindchange="onTimeChange">
+        <view class="form-input">{{serviceStartText}}</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text class="form-label">客服结束</text>
+      <picker mode="time" value="{{serviceEndText}}" data-field="serviceEndText" bindchange="onTimeChange">
+        <view class="form-input">{{serviceEndText}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card form-card">
+    <view class="form-head">演示数据</view>
+    <view class="form-row press" bindtap="onResetData">
+      <text class="form-label">重置演示数据</text>
+      <view class="flex1 form-input">恢复默认</view>
+      <view class="chevron"></view>
+    </view>
+  </view>
+
+  <view class="tiny muted" style="padding:0 34rpx 30rpx">修改后立即对顾客端生效，营业时间与配送规则会用于下单校验。</view>
+</view>
+
+<view class="footer-bar">
+  <view class="btn-primary press" bindtap="onSave" disabled="{{saving}}">保存设置</view>
+</view>

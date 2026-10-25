@@ -1,0 +1,28 @@
+<nav-bar show-back theme="light" title="搜索商品"></nav-bar>
+<view class="page">
+  <view class="search-bar">
+    <text class="search-bar-icon">搜</text>
+    <input class="search-bar-input" placeholder="搜白酒 / 啤酒 / 红酒" value="{{keyword}}" bindinput="onInput" bindconfirm="onSearch" confirm-type="search" focus></input>
+    <text class="search-bar-btn press" bindtap="onSearch">搜索</text>
+  </view>
+  <view class="search-body" wx:if="{{!searched}}">
+    <view class="history" wx:if="{{history.length}}">
+      <view class="between" style="margin-bottom:18rpx">
+        <text class="bold">最近搜索</text>
+        <text class="small muted press" bindtap="onClearHistory">清除</text>
+      </view>
+      <view class="history-tags">
+        <text class="history-tag" wx:for="{{history}}" wx:key="index" data-text="{{item}}" bindtap="onTapHistory">{{item}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="search-results" wx:else>
+    <view class="small muted" style="padding:16rpx 0">找到 {{results.length}} 个商品</view>
+    <view wx:if="{{results.length}}" class="result-grid">
+      <view class="grid-item" wx:for="{{results}}" wx:key="id">
+        <product-card product="{{item}}" mode="grid"></product-card>
+      </view>
+    </view>
+    <empty-state wx:else icon="搜" text="未找到相关商品" sub="试试其他关键词"></empty-state>
+  </view>
+</view>

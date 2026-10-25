@@ -1,0 +1,73 @@
+<nav-bar show-back theme="light" title="商品详情"></nav-bar>
+<scroll-view class="page" scroll-y enhanced wx:if="{{product}}">
+  <view class="prod-img-wrap" style="background:{{product.accent || '#F0E8D8'}}">
+    <image class="prod-img" src="{{product.image}}" mode="aspectFill"></image>
+  </view>
+
+  <view class="prod-card card" style="margin:-40rpx 28rpx 0;position:relative;z-index:2;padding:28rpx 32rpx;">
+    <view class="row" style="gap:12rpx;flex-wrap:wrap;margin-bottom:12rpx">
+      <text class="tag" wx:for="{{product.tags}}" wx:key="index">{{item}}</text>
+      <text class="tag tag-soft" wx:for="{{product.badges}}" wx:key="index">{{item}}</text>
+    </view>
+    <view class="prod-name">{{product.name}} {{product.subtitle}}</view>
+    <view class="row" style="align-items:baseline;margin-top:16rpx">
+      <view class="prod-price">
+        <text class="symbol">¥</text>
+        <text class="integer">{{activeSku.priceInt}}</text>
+        <text class="decimal" wx:if="{{activeSku.hasDecimal}}">.{{activeSku.priceDecimal}}</text>
+      </view>
+      <text class="line-price" wx:if="{{activeSku.linePrice && activeSku.linePrice > activeSku.price}}">¥{{activeSku.linePrice}}</text>
+      <text class="small muted" style="margin-left:16rpx">月售 {{product.monthlySales}}</text>
+    </view>
+
+    <view class="spec-section">
+      <text class="spec-label">规格</text>
+      <view class="spec-list">
+        <view class="spec-chip {{activeSku.id === item.id ? 'active' : ''}} {{item.soldOut ? 'disabled' : ''}}"
+          wx:for="{{specs}}" wx:key="id" data-id="{{item.id}}" bindtap="onSelectSku">
+          <text>{{item.name}}</text>
+          <text class="spec-detail"> ¥{{item.price}}</text>
+          <text class="spec-stock" wx:if="{{item.lowStock}}">·仅剩{{item.available}}件</text>
+          <text class="spec-stock" wx:if="{{item.soldOut}}">·已售罄</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="qty-section" wx:if="{{activeSku.available > 0}}">
+      <text class="spec-label">数量</text>
+      <view class="qty-stepper">
+        <view class="qty-btn" bindtap="onMinus">−</view>
+        <text class="qty-val">{{qty}}</text>
+        <view class="qty-btn" bindtap="onPlus">+</view>
+      </view>
+      <text class="small muted" style="margin-left:16rpx">库存 {{activeSku.available}} 件</text>
+      <text class="small tag-wine" wx:if="{{activeSku.limit}}" style="margin-left:12rpx">限购 {{activeSku.limit}} 件</text>
+    </view>
+  </view>
+
+  <view class="detail-card card" style="margin:24rpx 28rpx;padding:28rpx 32rpx;">
+    <view class="section-title" style="font-size:30rpx;margin-bottom:16rpx">商品详情</view>
+    <view class="detail-row"><text class="detail-key">产地</text><text>{{product.detail.origin}}</text></view>
+    <view class="detail-row" wx:if="{{product.detail.degree}}"><text class="detail-key">酒精度</text><text>{{product.detail.degree}}</text></view>
+    <view class="detail-row"><text class="detail-key">原料</text><text>{{product.detail.ingredient}}</text></view>
+    <view class="detail-row"><text class="detail-key">场景</text><text>{{product.detail.scene}}</text></view>
+  </view>
+
+  <view class="compliance" style="padding:0 28rpx 40rpx">
+    <text class="tiny muted">过量饮酒 有害健康 · 禁止向未成年人售酒</text>
+    <view class="tiny muted" wx:if="{{product.invoiceEnabled}}" style="margin-top:8rpx">
+      <text class="tag tag-soft" style="margin-right:8rpx">可开发票</text>
+      <text>本店为正品授权经销商，进货凭证可查</text>
+    </view>
+  </view>
+
+  <view style="height:160rpx"></view>
+</scroll-view>
+
+<view class="fixed-footer" wx:if="{{product}}">
+  <view class="row" style="gap:20rpx">
+    <view class="btn-outline flex1 press" bindtap="onAddToCart">加入购物车</view>
+    <view class="btn-primary flex1 press" bindtap="onBuyNow" wx:if="{{activeSku.available > 0}}">立即购买</view>
+    <view class="btn-primary flex1" style="background:#D8D2C5;color:#FFF" wx:else>已售罄</view>
+  </view>
+</view>

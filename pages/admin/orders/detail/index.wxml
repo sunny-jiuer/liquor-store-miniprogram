@@ -1,0 +1,86 @@
+<nav-bar show-back theme="light" title="订单详情"></nav-bar>
+<view class="page page-with-footer" wx:if="{{order}}">
+  <view class="detail-hero {{order.statusTone === 'wine' ? 'wine' : ''}}">
+    <view class="detail-status">{{order.statusLabel}}</view>
+    <view class="detail-sub">{{order.typeLabel}} · 共 {{order.totalQty}} 件</view>
+    <view class="detail-no press" bindtap="onCopyOrderNo">订单号 {{order.orderNo}} · 复制</view>
+  </view>
+
+  <view class="card detail-card">
+    <view class="card-title">订单信息</view>
+    <view class="info-row"><text class="info-label">下单时间</text><text class="info-value">{{order.createdText}}</text></view>
+    <view class="info-row" wx:if="{{order.paidText}}"><text class="info-label">支付时间</text><text class="info-value">{{order.paidText}}</text></view>
+    <view class="info-row" wx:if="{{order.type === 'selfpickup'}}">
+      <text class="info-label">取货码</text>
+      <text class="info-value code">{{order.pickupCode}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.pickupTimeText}}"><text class="info-label">预约取货</text><text class="info-value">{{order.pickupTimeText}}</text></view>
+    <view class="info-row" wx:if="{{order.remark}}"><text class="info-label">备注</text><text class="info-value">{{order.remark}}</text></view>
+    <view class="info-row" wx:if="{{order.couponTitle}}"><text class="info-label">优惠券</text><text class="info-value">{{order.couponTitle}}</text></view>
+  </view>
+
+  <view class="card detail-card">
+    <view class="card-title">商品明细</view>
+    <view class="goods-row" wx:for="{{order.items}}" wx:key="skuId">
+      <image class="goods-img" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="flex1" style="margin-left:18rpx">
+        <view class="goods-name">{{item.name}}</view>
+        <view class="goods-sku">{{item.skuName}} · x{{item.qty}}</view>
+      </view>
+      <text class="goods-amount">¥{{item.amountText}}</text>
+    </view>
+    <view class="divider" style="margin:8rpx 0 16rpx"></view>
+    <view class="info-row"><text class="info-label">商品金额</text><text class="info-value">¥{{order.goodsText}}</text></view>
+    <view class="info-row" wx:if="{{order.discountAmount > 0}}"><text class="info-label">优惠</text><text class="info-value price">-¥{{order.discountText}}</text></view>
+    <view class="info-row"><text class="info-label">配送费</text><text class="info-value">{{order.freightAmount > 0 ? '¥' + order.freightText : '免配送费'}}</text></view>
+    <view class="info-row" wx:if="{{order.nightFee > 0}}"><text class="info-label">夜间费</text><text class="info-value">¥{{order.nightFeeText}}</text></view>
+    <view class="info-row total"><text class="info-label">实付金额</text><text class="info-value price">¥{{order.amountText}}</text></view>
+  </view>
+
+  <view class="card detail-card">
+    <view class="card-title">{{order.type === 'delivery' ? '配送信息' : '自提信息'}}</view>
+    <block wx:if="{{order.type === 'delivery' && order.address}}">
+      <view class="info-row"><text class="info-label">收货人</text><text class="info-value">{{order.address.name}} {{order.address.phone}}</text></view>
+      <view class="info-row"><text class="info-label">地址</text><text class="info-value">{{order.address.region}}{{order.address.detail}}</text></view>
+      <view class="info-row"><text class="info-label">距离</text><text class="info-value">{{order.distanceText}} km</text></view>
+    </block>
+    <block wx:else>
+      <view class="info-row"><text class="info-label">取货点</text><text class="info-value">{{order.type === 'selfpickup' ? '门店收银台' : '无'}}</text></view>
+    </block>
+  </view>
+
+  <view class="card detail-card" wx:if="{{flags.canCompletePickup}}">
+    <view class="card-title">核销取货</view>
+    <view class="verify-row">
+      <input class="verify-input" type="number" maxlength="6" placeholder="输入顾客 6 位取货码" value="{{codeInput}}" bindinput="onCodeInput"></input>
+      <view class="btn-mini primary" bindtap="onCompletePickup">核销</view>
+    </view>
+    <view class="tiny muted" style="margin-top:10rpx" wx:if="{{order.status === 'preparing'}}">若顾客已到店，可直接核销；否则先点击「备货完成」。</view>
+  </view>
+
+  <view class="card detail-card">
+    <view class="card-title">订单进度</view>
+    <view class="timeline">
+      <view class="tl-item" wx:for="{{order.timeline}}" wx:key="time">
+        <view class="tl-dot"></view>
+        <view class="flex1">
+          <view class="tl-label">{{item.label}}</view>
+          <view class="tl-time">{{item.timeText}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="tiny muted" wx:if="{{order.refundReason}}" style="margin-top:8rpx">退款原因：{{order.refundReason}}</view>
+  </view>
+</view>
+
+<view class="footer-bar" wx:if="{{order}}">
+  <view class="footer-btns">
+    <view class="btn-mini warn" wx:if="{{flags.canRefund}}" bindtap="onRefund">整单退款</view>
+    <view class="btn-mini" wx:if="{{flags.canReject}}" bindtap="onReject">拒单</view>
+    <view class="btn-mini primary" wx:if="{{flags.canAccept}}" bindtap="onAccept">接单</view>
+    <view class="btn-mini primary" wx:if="{{flags.canMarkReady}}" bindtap="onMarkReady">备货完成</view>
+    <view class="btn-mini primary" wx:if="{{flags.canPickedUp}}" bindtap="onPickedUp">骑手取货</view>
+    <view class="btn-mini primary" wx:if="{{flags.canDeliver}}" bindtap="onDelivered">确认送达</view>
+    <view class="btn-mini primary" wx:if="{{flags.canCompletePickup && order.status === 'ready_pickup'}}" bindtap="onCompletePickup">核销取货</view>
+  </view>
+</view>

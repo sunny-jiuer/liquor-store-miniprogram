@@ -1,0 +1,30 @@
+<nav-bar show-back theme="light" title="我的订单"></nav-bar>
+<view class="page">
+  <scroll-view class="order-tabs" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="tab-item {{activeTab === item.key ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="key" data-key="{{item.key}}" bindtap="onTabTap">{{item.label}}</view>
+  </scroll-view>
+  <view class="order-list" wx:if="{{orders.length}}">
+    <view class="card order-card" wx:for="{{orders}}" wx:key="id" data-id="{{item.id}}" bindtap="onTapOrder">
+      <view class="row between" style="padding:20rpx 24rpx">
+        <text class="small muted">{{item.timeText}}</text>
+        <text class="small {{item.statusMeta.tone === 'wine' ? 'price' : ''}} {{item.statusMeta.tone === 'green' ? '' : ''}}" style="{{item.statusMeta.tone === 'green' ? 'color:#1F7A3B;font-weight:600' : ''}}">{{item.statusMeta.label}}</text>
+      </view>
+      <view class="divider" style="margin:0 24rpx"></view>
+      <view class="order-items" style="padding:16rpx 24rpx">
+        <view class="row" wx:for="{{item.items}}" wx:key="skuId" wx:for-item="li">
+          <image class="order-thumb" src="{{li.image}}" mode="aspectFill"></image>
+          <text class="flex1 small">{{li.name}}（{{li.skuName}}）×{{li.qty}}</text>
+        </view>
+      </view>
+      <view class="row between" style="padding:20rpx 24rpx">
+        <text class="bold">共{{item.items.length}}件 实付 ¥{{item.amountText}}</text>
+        <view class="row" style="gap:14rpx">
+          <view class="btn-outline small press" wx:if="{{item.status === 'pending_payment'}}" catchtap="onPayOrder" data-id="{{item.id}}">去支付</view>
+          <view class="btn-outline small press" wx:if="{{item.status === 'pending_payment'}}" catchtap="onCancelOrder" data-id="{{item.id}}">取消</view>
+          <view class="btn-outline small press" wx:if="{{item.status === 'completed'}}" catchtap="onTapOrder" data-id="{{item.id}}">再次购买</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <empty-state wx:else icon="单" text="暂无订单" sub="下一单试试吧"></empty-state>
+</view>

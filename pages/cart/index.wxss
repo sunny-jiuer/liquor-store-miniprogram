@@ -1,0 +1,31 @@
+.cart-page { padding-bottom: calc(260rpx + env(safe-area-inset-bottom)); }
+
+/* 购物车属于 tabBar 页面，结算栏必须抬到自定义 tabBar 之上，否则会被盖住 */
+.cart-footer {
+  bottom: calc(130rpx + env(safe-area-inset-bottom));
+  padding-top: 18rpx;
+  padding-bottom: 18rpx;
+}
+
+.cart-body { padding: 8rpx 28rpx; }
+.cart-items { margin-bottom: 20rpx; }
+.cart-item { display: flex; align-items: center; padding: 20rpx 0; border-bottom: 1rpx solid #EDE7DA; }
+.cart-item.invalid { opacity: 0.5; }
+.cart-check { margin-right: 16rpx; flex-shrink: 0; }
+.check-circle { width: 40rpx; height: 40rpx; border-radius: 50%; border: 2rpx solid #D0C8B3; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.check-circle.checked { background: #183326; border-color: #183326; }
+.check-mark { color: #FFF9EC; font-size: 22rpx; font-weight: 700; }
+.cart-img-wrap { width: 140rpx; height: 140rpx; border-radius: 18rpx; overflow: hidden; margin-right: 20rpx; flex-shrink: 0; }
+.cart-img { width: 100%; height: 100%; }
+.cart-name { font-size: 27rpx; font-weight: 650; color: #183326; line-height: 1.3; }
+.cart-spec { margin-top: 6rpx; font-size: 22rpx; color: #8A8478; }
+.cart-invalid-tip { margin-top: 10rpx; font-size: 22rpx; color: #9D3B31; }
+.cart-price { display: flex; align-items: baseline; color: #9D3B31; font-weight: 700; margin-top: 12rpx; }
+.cart-price .symbol { font-size: 20rpx; }
+.cart-price .integer { font-size: 30rpx; }
+.cart-qty { display: flex; align-items: center; border: 1rpx solid #E5DCC8; border-radius: 14rpx; overflow: hidden; margin-top: 12rpx; }
+.qty-btn { width: 52rpx; height: 48rpx; display: flex; align-items: center; justify-content: center; font-size: 24rpx; color: #183326; background: #F8F5EE; }
+.qty-val { width: 64rpx; text-align: center; font-size: 26rpx; font-weight: 650; color: #183326; }
+.cart-remove { margin-top: 12rpx; font-size: 22rpx; color: #9D3B31; }
+.cart-all-check { display: flex; align-items: center; padding: 16rpx 0; }
+.cart-all-text { margin-left: 12rpx; font-size: 24rpx; color: #4E5B52; }

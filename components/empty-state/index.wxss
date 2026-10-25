@@ -1,0 +1,4 @@
+.empty { display: flex; flex-direction: column; align-items: center; padding: 80rpx 40rpx; }
+.empty-icon { font-size: 72rpx; margin-bottom: 20rpx; }
+.empty-text { color: #8A8478; font-size: 28rpx; }
+.empty-sub { margin-top: 8rpx; color: #B5AEA0; font-size: 24rpx; }

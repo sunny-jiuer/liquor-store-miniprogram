@@ -1,0 +1,22 @@
+.card { background: #FFFCF6; border-radius: 24rpx; overflow: hidden; box-shadow: 0 8rpx 24rpx rgba(48,40,25,0.04); }
+.card.grid { display: inline-block; vertical-align: top; }
+.card.list { display: flex; margin-bottom: 20rpx; }
+.img-wrap { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; }
+.card.list .img-wrap { width: 200rpx; height: 200rpx; border-radius: 16rpx; flex-shrink: 0; }
+.img { width: 100%; height: 100%; }
+.img-tags { position: absolute; left: 16rpx; bottom: 16rpx; }
+.img-tag { display: inline-block; padding: 4rpx 14rpx; border-radius: 8rpx; background: rgba(24,51,38,0.82); color: #FFF9EC; font-size: 20rpx; }
+.img-badge { position: absolute; right: 12rpx; top: 12rpx; }
+.badge-text { padding: 4rpx 12rpx; border-radius: 6rpx; background: rgba(201,150,69,0.88); color: #FFF; font-size: 18rpx; }
+.card-info { padding: 16rpx 20rpx 20rpx; }
+.card.list .card-info { flex: 1; padding: 12rpx 20rpx; }
+.card-name { color: #183326; font-size: 26rpx; font-weight: 650; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.3; }
+.card-sub { margin-top: 4rpx; color: #8A8478; font-size: 22rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.card-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 14rpx; }
+.card-price { display: flex; align-items: baseline; color: #9D3B31; font-weight: 700; }
+.card-price .symbol { font-size: 22rpx; margin-right: 2rpx; }
+.card-price .integer { font-size: 32rpx; letter-spacing: -1rpx; }
+.card-price .decimal { font-size: 20rpx; }
+.line-price { color: #B7B0A3; font-size: 20rpx; text-decoration: line-through; margin-left: 8rpx; font-weight: 400; }
+.add-btn { width: 52rpx; height: 52rpx; border-radius: 50%; background: #183326; display: flex; align-items: center; justify-content: center; color: #FFF9EC; font-size: 32rpx; font-weight: 500; transition: transform 0.15s; }
+.add-btn:active { transform: scale(0.9); opacity: 0.85; }

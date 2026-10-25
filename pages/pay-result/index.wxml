@@ -1,0 +1,25 @@
+<nav-bar show-back theme="light" title="支付结果"></nav-bar>
+<view class="page center" wx:if="{{order}}" style="flex-direction:column;padding-top:120rpx">
+  <text style="font-size:80rpx;color:{{success ? '#2E7D4F' : '#C99645'}}">{{success ? '✓' : '!'}}</text>
+  <view style="font-size:36rpx;font-weight:700;color:#183326;margin-top:20rpx">{{success ? '下单成功' : '支付中'}}</view>
+  <view class="small muted" style="margin-top:10rpx">订单号 {{order.orderNo}}</view>
+  <view class="small muted" wx:if="{{order.pickupCode}}">取货码 <text style="font-size:38rpx;font-weight:700;color:#183326;letter-spacing:6rpx">{{order.pickupCode}}</text></view>
+
+  <view class="card" style="margin:36rpx 40rpx;padding:28rpx;text-align:left;width:calc(100% - 80rpx)">
+    <view class="bold" style="margin-bottom:16rpx">订单概要</view>
+    <view class="row between" style="margin-top:10rpx" wx:for="{{order.items}}" wx:key="skuId">
+      <text class="flex1 small">{{item.name}}（{{item.skuName}}）×{{item.qty}}</text>
+      <text class="price" style="font-size:24rpx">¥{{item.amountText}}</text>
+    </view>
+    <view class="divider" style="margin:16rpx 0"></view>
+    <view class="row between">
+      <text class="bold">实付</text>
+      <text class="price" style="font-size:30rpx">¥{{order.payAmount}}</text>
+    </view>
+  </view>
+
+  <view class="row" style="gap:24rpx">
+    <view class="btn-outline press" bindtap="onBackHome">继续逛逛</view>
+    <view class="btn-primary press" bindtap="onCheckOrder">查看订单</view>
+  </view>
+</view>

@@ -1,0 +1,11 @@
+<view style="height:{{totalHeight}}px"></view>
+<view class="nav-fixed" style="padding-top:{{statusBarHeight}}px;height:{{totalHeight}}px;{{theme === 'dark' ? 'background:#183326;color:#FFF9EC' : 'background:rgba(255,252,246,0.98);color:#183326'}}">
+  <view class="nav-inner" style="height:{{navHeight}}px">
+    <view class="nav-left" bindtap="onBack" wx:if="{{showBack}}">
+      <view class="nav-back" style="{{theme === 'dark' ? 'border-color:#FFF9EC' : 'border-color:#183326'}}"></view>
+    </view>
+    <view class="nav-title" wx:if="{{!showBack}}">{{title}}</view>
+    <view class="nav-title-centered" wx:else>{{title}}</view>
+    <view class="nav-right"></view>
+  </view>
+</view>

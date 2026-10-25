@@ -1,0 +1,8 @@
+.timeline { position: relative; padding-left: 32rpx; }
+.tl-step { position: relative; padding: 10rpx 0 30rpx 24rpx; border-left: 2rpx solid #EDE7DA; }
+.tl-step:last-child { border-left-color: transparent; }
+.tl-dot { position: absolute; left: -10rpx; top: 14rpx; width: 16rpx; height: 16rpx; border-radius: 50%; background: #D8D2C5; border: 3rpx solid #FFFCF6; }
+.tl-dot.active { background: #183326; }
+.tl-content { display: flex; flex-direction: column; }
+.tl-label { font-size: 26rpx; color: #183326; font-weight: 600; }
+.detail-thumb { width: 72rpx; height: 72rpx; border-radius: 12rpx; margin-right: 16rpx; flex-shrink: 0; }

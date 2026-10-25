@@ -1,0 +1,53 @@
+<nav-bar show-back theme="light" title="购物车"></nav-bar>
+<view class="page page-with-footer cart-page">
+  <view class="cart-body" wx:if="{{items.length}}">
+    <view class="cart-items">
+      <view class="cart-item {{item.invalid ? 'invalid' : ''}}" wx:for="{{items}}" wx:key="skuId">
+        <view class="cart-check" data-productid="{{item.productId}}" data-skuid="{{item.skuId}}" bindtap="onToggleItem" wx:if="{{!item.invalid}}">
+          <view class="check-circle {{item.selected ? 'checked' : ''}}">
+            <text class="check-mark" wx:if="{{item.selected}}">✓</text>
+          </view>
+        </view>
+        <view class="cart-img-wrap" style="background:{{item.product.accent || '#F0E8D8'}}">
+          <image class="cart-img" src="{{item.product.image}}" mode="aspectFill"></image>
+        </view>
+        <view class="cart-info flex1">
+          <view class="cart-name">{{item.product.name}}</view>
+          <view class="cart-spec">{{item.sku.name}}</view>
+          <view class="cart-invalid-tip" wx:if="{{item.invalid}}">{{item.reason}}</view>
+          <view class="row between" wx:if="{{!item.invalid}}">
+            <view class="cart-price">
+              <text class="symbol">¥</text><text class="integer">{{item.sku.price}}</text>
+            </view>
+            <view class="cart-qty">
+              <view class="qty-btn" data-productid="{{item.productId}}" data-skuid="{{item.skuId}}" catchtap="onQtyMinus">−</view>
+              <text class="qty-val">{{item.qty}}</text>
+              <view class="qty-btn" data-productid="{{item.productId}}" data-skuid="{{item.skuId}}" catchtap="onQtyPlus">+</view>
+            </view>
+          </view>
+          <view class="cart-remove" bindtap="onRemoveItem" data-productid="{{item.productId}}" data-skuid="{{item.skuId}}" wx:if="{{item.invalid}}">移除</view>
+        </view>
+      </view>
+    </view>
+    <view class="cart-all-check" bindtap="onToggleAll" wx:if="{{showCheckAll}}">
+      <view class="check-circle {{allSelected ? 'checked' : ''}}">
+        <text class="check-mark" wx:if="{{allSelected}}">✓</text>
+      </view>
+      <text class="cart-all-text">全选</text>
+    </view>
+  </view>
+  <empty-state wx:else icon="车" text="购物车是空的" sub="去逛逛好酒吧"></empty-state>
+</view>
+
+<view class="fixed-footer cart-footer" wx:if="{{items.length}}">
+  <view class="row between">
+    <view class="row">
+      <text class="muted small">合计 </text>
+      <view class="price">
+        <text class="symbol">¥</text>
+        <text class="integer">{{selectedAmount}}</text>
+      </view>
+    </view>
+    <view class="btn-primary press" style="padding:0 56rpx" bindtap="onCheckout">结算({{selectedCount}})</view>
+  </view>
+</view>

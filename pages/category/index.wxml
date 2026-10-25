@@ -1,0 +1,23 @@
+<nav-bar show-back theme="light" title="商品分类"></nav-bar>
+<view class="page page-with-tabbar">
+  <view class="search-row" bindtap="onSearch">
+    <text class="search-row-icon">搜</text>
+    <text class="search-row-text">搜索商品</text>
+  </view>
+  <view class="cat-page">
+    <scroll-view class="cat-sidebar" scroll-y enhanced>
+      <view class="sidebar-item {{activeCategory === item.id ? 'active' : ''}}" wx:for="{{categories}}" wx:key="id" data-id="{{item.id}}" bindtap="onTapCategory">
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+    <scroll-view class="cat-main" scroll-y enhanced>
+      <view class="cat-main-title">{{activeCategory}} 类商品</view>
+      <view class="cat-grid" wx:if="{{products.length}}">
+        <view class="cat-grid-item" wx:for="{{products}}" wx:key="id">
+          <product-card product="{{item}}" mode="list" bind:cartchange="onCartChange"></product-card>
+        </view>
+      </view>
+      <empty-state wx:else text="该分类暂无商品" sub="敬请期待"></empty-state>
+    </scroll-view>
+  </view>
+</view>

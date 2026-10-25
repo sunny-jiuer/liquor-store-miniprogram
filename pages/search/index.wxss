@@ -1,0 +1,10 @@
+.search-bar { display: flex; align-items: center; height: 80rpx; margin: 18rpx 28rpx; padding: 0 20rpx; border-radius: 24rpx; background: #FFFCF6; border: 1rpx solid #E8DFCF; }
+.search-bar-icon { font-size: 26rpx; opacity: 0.55; margin-right: 10rpx; }
+.search-bar-input { flex: 1; height: 100%; font-size: 26rpx; }
+.search-bar-btn { color: #183326; font-size: 26rpx; font-weight: 600; padding: 0 10rpx; }
+.search-body { padding: 0 28rpx; }
+.history-tags { display: flex; flex-wrap: wrap; gap: 14rpx; }
+.history-tag { padding: 10rpx 24rpx; border-radius: 20rpx; background: #EDE7DA; color: #5A4C34; font-size: 24rpx; }
+.search-results { padding: 0 28rpx; }
+.result-grid { display: flex; flex-wrap: wrap; gap: 18rpx; }
+.result-grid .grid-item { width: calc((100% - 18rpx) / 2); }

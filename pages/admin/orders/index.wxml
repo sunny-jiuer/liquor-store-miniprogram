@@ -1,0 +1,51 @@
+<nav-bar show-back theme="light" title="订单管理"></nav-bar>
+<view class="page">
+  <view class="filter-bar">
+    <picker mode="date" value="{{dateFilter || today}}" end="{{today}}" bindchange="onDateChange">
+      <view class="date-pick">
+        <text class="date-label">营业日</text>
+        <text class="date-value">{{dateFilter || '全部日期'}}</text>
+        <view class="date-arrow"></view>
+      </view>
+    </picker>
+    <view class="date-clear press" wx:if="{{dateFilter}}" bindtap="onClearDate">全部日期</view>
+    <view class="date-clear press" wx:else bindtap="onPickToday">今日</view>
+  </view>
+
+  <scroll-view class="tabs" scroll-x enable-flex>
+    <view class="tab press {{activeTab === item.key ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="key" data-key="{{item.key}}" bindtap="onSwitchTab">
+      {{item.label}}<text class="tab-count" wx:if="{{item.key !== 'all' && item.count}}">{{item.count}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="list">
+    <view class="admin-order" wx:for="{{orders}}" wx:key="id" data-id="{{item.id}}" bindtap="onTapOrder">
+      <view class="order-line">
+        <text class="order-no">{{item.timeText}} · {{item.businessDate}}</text>
+        <text class="tag {{item.statusTone === 'wine' ? 'tag-wine' : (item.statusTone === 'green' ? 'tag-soft' : '')}}">{{item.statusLabel}}</text>
+      </view>
+      <view class="order-main">{{item.summary}}</view>
+      <view class="order-sub">{{item.typeLabel}} · 共 {{item.totalQty}} 件 · {{item.orderNo}}</view>
+      <view class="order-sub" wx:if="{{item.address}}">{{item.address.region}}{{item.address.detail}} · {{item.distanceKm}}km</view>
+      <view class="order-sub" wx:if="{{item.type === 'selfpickup'}}">取货码 {{item.pickupCode}}</view>
+      <view class="order-foot">
+        <text class="order-amount">¥{{item.amountText}}</text>
+        <view class="btn-group">
+          <view class="btn-mini" wx:if="{{item.customerPhone}}" data-phone="{{item.customerPhone}}" catchtap="onCall">电话</view>
+          <block wx:if="{{item.status === 'pending_accept'}}">
+            <view class="btn-mini warn" data-id="{{item.id}}" catchtap="onReject">拒单</view>
+            <view class="btn-mini primary" data-id="{{item.id}}" catchtap="onAccept">接单</view>
+          </block>
+          <block wx:if="{{item.status === 'preparing'}}">
+            <view class="btn-mini primary" wx:if="{{item.type === 'selfpickup'}}" data-id="{{item.id}}" catchtap="onMarkReady">备货完成</view>
+            <view class="btn-mini primary" wx:else data-id="{{item.id}}" catchtap="onPickedUp">骑手取货</view>
+          </block>
+          <view class="btn-mini primary" wx:if="{{item.status === 'delivering'}}" data-id="{{item.id}}" catchtap="onDelivered">确认送达</view>
+          <view class="btn-mini primary" wx:if="{{item.status === 'ready_pickup'}}" data-id="{{item.id}}" catchtap="onTapOrder">核销取货</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <empty-state wx:if="{{!orders.length}}" icon="单" text="暂无该状态订单" sub="接单、备货、配送与核销都在这里处理"></empty-state>
+</view>

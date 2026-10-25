@@ -1,0 +1,26 @@
+<view class="card {{mode}}" wx:if="{{product}}" bindtap="onTap">
+  <view class="img-wrap" style="background:{{product.accent || '#F0E8D8'}}">
+    <image class="img" src="{{product.image}}" mode="aspectFill" lazy-load bindload="onImageLoad"></image>
+    <view class="img-tags" wx:if="{{product.stockText}}">
+      <text class="img-tag">{{product.stockText}}</text>
+    </view>
+    <view class="img-badge" wx:if="{{product.badges && product.badges.length}}">
+      <text class="badge-text">{{product.badges[0]}}</text>
+    </view>
+  </view>
+  <view class="card-info">
+    <view class="card-name">{{product.name}}</view>
+    <view class="card-sub">{{product.subtitle}}</view>
+    <view class="card-bottom">
+      <view class="card-price">
+        <text class="symbol">¥</text>
+        <text class="integer">{{priceInt}}</text>
+        <text class="decimal" wx:if="{{hasDecimal}}">.{{priceDecimal}}</text>
+        <text class="line-price" wx:if="{{product.defaultSku && product.defaultSku.linePrice && product.defaultSku.linePrice > product.defaultSku.price}}">¥{{product.defaultSku.linePrice}}</text>
+      </view>
+      <view class="add-btn" wx:if="{{!product.isSoldOut}}" catchtap="onQuickAdd">
+        <text>+</text>
+      </view>
+    </view>
+  </view>
+</view>

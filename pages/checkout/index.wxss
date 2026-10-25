@@ -1,0 +1,13 @@
+.checkout-tabs { display: flex; background: #FFFCF6; padding: 6rpx 28rpx; border-bottom: 1rpx solid #EDE7DA; position: sticky; top: 0; z-index: 10; }
+.tab { flex: 1; text-align: center; padding: 20rpx 0; font-size: 28rpx; color: #8A8478; position: relative; }
+.tab.active { color: #183326; font-weight: 650; }
+.tab.active::after { content: ''; position: absolute; bottom: 4rpx; left: 50%; transform: translateX(-50%); width: 48rpx; height: 6rpx; border-radius: 3rpx; background: #183326; }
+.tab.disabled { color: #D8D2C5; }
+.checkout-card { margin: 18rpx 28rpx; overflow: hidden; }
+.addr-name { font-size: 27rpx; color: #183326; font-weight: 650; }
+.addr-detail { margin-top: 4rpx; }
+.item-row { display: flex; align-items: center; padding: 14rpx 28rpx; font-size: 24rpx; color: #4E5B52; }
+.invoice-form { padding: 0 28rpx 20rpx; }
+.inv-input { height: 72rpx; border-bottom: 1rpx solid #EDE7DA; font-size: 26rpx; margin-bottom: 8rpx; }
+.age-check { display: flex; align-items: flex-start; padding: 24rpx 28rpx 40rpx; }
+.age-text { margin-left: 14rpx; font-size: 24rpx; color: #4E5B52; line-height: 1.5; flex: 1; }

@@ -1,0 +1,73 @@
+<nav-bar show-back theme="light" title="关于门店"></nav-bar>
+<view class="page">
+  <view class="about-hero">
+    <view class="about-logo">巷</view>
+    <view class="about-name">{{settings.storeName}}</view>
+    <view class="about-slogan">门店周边 3 公里，想喝随时送到</view>
+  </view>
+
+  <view class="card about-card">
+    <view class="cell press" bindtap="onNavigate">
+      <text class="cell-label">门店地址</text>
+      <view class="flex1 cell-value">{{settings.address}}</view>
+      <view class="chevron"></view>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="cell press" bindtap="onCall">
+      <text class="cell-label">门店电话</text>
+      <view class="flex1 cell-value">{{settings.phone}}</view>
+      <view class="chevron"></view>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="cell">
+      <text class="cell-label">营业时间</text>
+      <view class="flex1 cell-value">{{businessHours}}</view>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="cell">
+      <text class="cell-label">客服时间</text>
+      <view class="flex1 cell-value">{{serviceTimeText}}</view>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="cell">
+      <text class="cell-label">配送范围</text>
+      <view class="flex1 cell-value">约 {{settings.deliveryRadiusKm}} 公里内</view>
+    </view>
+  </view>
+
+  <view class="card about-card">
+    <view class="block-title">资质公示</view>
+    <view class="qual-item" wx:for="{{qualifications}}" wx:key="name">
+      <view class="qual-dot"></view>
+      <view class="flex1">
+        <view class="qual-name">{{item.name}}</view>
+        <view class="tiny muted">{{item.note}}</view>
+      </view>
+      <text class="tag tag-soft">已公示</text>
+    </view>
+    <view class="tiny muted" style="margin-top:16rpx" wx:if="{{demoMode}}">演示环境未上传证照图片，正式上线前需补充营业执照与食品经营许可证照片。</view>
+  </view>
+
+  <view class="card about-card">
+    <view class="block-title">服务说明</view>
+    <view class="about-text">同城即时配送：门店周边约 {{settings.deliveryRadiusKm}} 公里内配送，满 ¥{{settings.freeDeliveryThreshold}} 免配送费，未满收 ¥{{settings.deliveryFee}}；夜间时段加收 ¥{{settings.nightFee}}。</view>
+    <view class="about-text">到店自提：下单后 30 分钟内可取，凭 6 位取货码到店核销，自提免运费。</view>
+    <view class="about-text">正品与发票：商品均来自正规渠道，支持开具电子普通发票。</view>
+  </view>
+
+  <view class="card about-card">
+    <view class="cell press" bindtap="onTapAgreement">
+      <text class="cell-label">用户协议</text>
+      <view class="chevron"></view>
+    </view>
+    <view class="divider" style="margin:0 28rpx"></view>
+    <view class="cell press" bindtap="onTapPrivacy">
+      <text class="cell-label">隐私政策</text>
+      <view class="chevron"></view>
+    </view>
+  </view>
+
+  <view class="center" style="padding:30rpx 32rpx 60rpx">
+    <text class="tiny muted">过量饮酒 有害健康 · 未成年人禁止购买酒类</text>
+  </view>
+</view>

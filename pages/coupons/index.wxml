@@ -1,0 +1,21 @@
+<nav-bar show-back theme="light" title="我的优惠券"></nav-bar>
+<view class="page">
+  <view class="card coupon-card {{item.used || item.expired ? 'disabled' : ''}}" wx:for="{{coupons}}" wx:key="id" style="margin:18rpx 28rpx;padding:24rpx 28rpx">
+    <view class="row between">
+      <view>
+        <text class="price" wx:if="{{item.type === 'amount'}}"><text class="symbol">¥</text><text class="integer">{{item.amount}}</text></text>
+        <text class="price" wx:else style="font-size:30rpx">免运费</text>
+        <text class="tag tag-soft" wx:if="{{item.scope === 'selfpickup'}}" style="margin-left:10rpx">仅自提</text>
+        <text class="tag tag-soft" wx:if="{{item.scope === 'delivery'}}" style="margin-left:10rpx">仅配送</text>
+      </view>
+      <view style="text-align:right">
+        <text class="bold">{{item.name}}</text>
+        <view class="small muted">满 ¥{{item.threshold}} 可用</view>
+        <view class="tiny muted">{{item.expiresText}}</view>
+        <text class="tiny tag-wine" wx:if="{{item.used}}">已使用</text>
+        <text class="tiny muted" wx:if="{{item.expired && !item.used}}">已过期</text>
+      </view>
+    </view>
+  </view>
+  <empty-state wx:if="{{!coupons.length}}" icon="券" text="暂无优惠券"></empty-state>
+</view>

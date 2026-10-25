@@ -1,0 +1,170 @@
+@import "../../admin.wxss";
+
+.detail-hero {
+  padding: 34rpx 32rpx 40rpx;
+  background: #183326;
+  color: #FFF9EC;
+}
+
+.detail-hero.wine {
+  background: #5E2B2A;
+}
+
+.detail-status {
+  font-size: 44rpx;
+  font-weight: 700;
+}
+
+.detail-sub {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: rgba(255, 249, 236, 0.64);
+}
+
+.detail-no {
+  display: inline-block;
+  margin-top: 16rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 249, 236, 0.12);
+  font-size: 21rpx;
+  color: rgba(255, 249, 236, 0.8);
+}
+
+.detail-card {
+  margin: 18rpx 28rpx;
+  padding: 22rpx 28rpx 24rpx;
+}
+
+.card-title {
+  margin-bottom: 12rpx;
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #183326;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 10rpx 0;
+  font-size: 25rpx;
+}
+
+.info-row.total {
+  padding-top: 16rpx;
+}
+
+.info-label {
+  color: #8A8478;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+}
+
+.info-value {
+  flex: 1;
+  min-width: 0;
+  color: #183326;
+  text-align: right;
+  line-height: 1.5;
+}
+
+.info-value.code {
+  font-size: 32rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  color: #9D3B31;
+}
+
+.goods-row {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+}
+
+.goods-img {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 14rpx;
+}
+
+.goods-name {
+  font-size: 26rpx;
+  color: #183326;
+}
+
+.goods-sku {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #8A8478;
+}
+
+.goods-amount {
+  font-size: 25rpx;
+  color: #183326;
+}
+
+.verify-row {
+  display: flex;
+  align-items: center;
+}
+
+.verify-input {
+  flex: 1;
+  height: 76rpx;
+  padding: 0 20rpx;
+  margin-right: 16rpx;
+  border-radius: 14rpx;
+  background: #F7F1E4;
+  font-size: 26rpx;
+}
+
+.timeline {
+  padding-left: 6rpx;
+}
+
+.tl-item {
+  position: relative;
+  display: flex;
+  padding: 10rpx 0 18rpx 26rpx;
+  border-left: 2rpx solid #E7DECC;
+}
+
+.tl-item:last-child {
+  border-left-color: transparent;
+}
+
+.tl-dot {
+  position: absolute;
+  left: -8rpx;
+  top: 20rpx;
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #C99645;
+}
+
+.tl-label {
+  font-size: 25rpx;
+  color: #183326;
+}
+
+.tl-time {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #9A9488;
+}
+
+.footer-btns {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.footer-btns .btn-mini {
+  height: 76rpx;
+  min-width: 160rpx;
+  margin-left: 16rpx;
+  border-radius: 38rpx;
+  font-size: 26rpx;
+}

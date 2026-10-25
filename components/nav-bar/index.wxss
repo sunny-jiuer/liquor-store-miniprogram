@@ -1,0 +1,7 @@
+.nav-fixed { position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
+.nav-inner { display: flex; align-items: center; position: relative; }
+.nav-left { width: 88rpx; height: 100%; display: flex; align-items: center; padding-left: 16rpx; flex-shrink: 0; }
+.nav-back { width: 16rpx; height: 16rpx; border-left: 3rpx solid; border-bottom: 3rpx solid; transform: rotate(45deg); }
+.nav-title { flex: 1; font-size: 32rpx; font-weight: 700; padding-left: 20rpx; letter-spacing: 1rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-title-centered { flex: 1; text-align: center; font-size: 32rpx; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-right { width: 88rpx; flex-shrink: 0; }

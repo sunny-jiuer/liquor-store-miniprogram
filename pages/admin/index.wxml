@@ -1,0 +1,100 @@
+<nav-bar show-back theme="dark" title="商家工作台"></nav-bar>
+<view class="page">
+  <view class="admin-hero">
+    <view class="hero-store">{{settings.storeName}}</view>
+    <view class="hero-date">{{dashboard.businessDate}} 营业日 · {{dashboard.intervalLabel}}</view>
+    <view class="pause-row">
+      <view class="flex1">
+        <view class="pause-title">{{settings.paused ? '已暂停接单' : '正常接单中'}}</view>
+        <view class="pause-sub">打烊或临时忙不过来时可暂停接单</view>
+      </view>
+      <switch checked="{{settings.paused}}" color="#C99645" bindchange="onTogglePaused"></switch>
+    </view>
+  </view>
+
+  <view class="admin-body">
+    <view class="stat-grid">
+      <view class="stat-card">
+        <view class="stat-inner">
+          <view class="stat-label">已支付订单</view>
+          <view class="stat-value">{{dashboard.orderCount}}<text class="stat-unit">单</text></view>
+        </view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-inner">
+          <view class="stat-label">营业额</view>
+          <view class="stat-value small">¥{{dashboard.revenueText}}</view>
+        </view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-inner">
+          <view class="stat-label">待处理</view>
+          <view class="stat-value">{{counts.pendingAccept}}<text class="stat-unit">单待接单</text></view>
+        </view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-inner">
+          <view class="stat-label">待自提 / 配送中</view>
+          <view class="stat-value">{{counts.readyPickup}}<text class="stat-unit">/ {{counts.delivering}}</text></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="entry-grid">
+      <view class="entry-card press" bindtap="onTapOrders">
+        <view class="entry-glyph">单</view>
+        <view class="entry-name">订单管理</view>
+      </view>
+      <view class="entry-card press" bindtap="onTapProducts">
+        <view class="entry-glyph">货</view>
+        <view class="entry-name">商品库存</view>
+      </view>
+      <view class="entry-card press" bindtap="onTapSettings">
+        <view class="entry-glyph">设</view>
+        <view class="entry-name">门店设置</view>
+      </view>
+    </view>
+
+    <view class="section-title">待处理订单 <text class="section-note" bindtap="onTapOrders">查看全部 ›</text></view>
+
+    <view wx:if="{{recentOrders.length}}">
+      <view class="admin-order" wx:for="{{recentOrders}}" wx:key="id" data-id="{{item.id}}" bindtap="onTapOrder">
+        <view class="order-line">
+          <text class="order-no">{{item.orderNo}}</text>
+          <text class="tag {{item.statusTone === 'wine' ? 'tag-wine' : (item.statusTone === 'green' ? 'tag-soft' : '')}}">{{item.statusLabel}}</text>
+        </view>
+        <view class="order-main">{{item.summary}}</view>
+        <view class="order-sub">{{item.typeLabel}} · {{item.totalQty}} 件 · {{item.timeText}}</view>
+        <view class="order-foot">
+          <text class="order-amount">¥{{item.amountText}}</text>
+          <view class="btn-group">
+            <view class="btn-mini primary" wx:if="{{item.status === 'pending_accept'}}" data-id="{{item.id}}" catchtap="onAccept">接单</view>
+            <view class="btn-mini" data-id="{{item.id}}" catchtap="onTapOrder">查看</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="admin-order center muted small" wx:else>暂无待处理订单</view>
+
+    <view class="section-title">快捷发券 <text class="section-note">发放到用户券包</text></view>
+    <view class="card" style="padding:0 24rpx">
+      <view class="tpl-row" wx:for="{{templates}}" wx:key="id">
+        <view class="flex1">
+          <view class="tpl-name">{{item.name}}</view>
+          <view class="tpl-rule">{{item.ruleText}}</view>
+        </view>
+        <view class="btn-mini" data-id="{{item.id}}" bindtap="onIssueCoupon">发放</view>
+      </view>
+    </view>
+
+    <view class="section-title">今日热销 <text class="section-note">按已支付订单统计</text></view>
+    <view class="card" style="padding:0 24rpx">
+      <view class="rank-row" wx:for="{{dashboard.topSkus}}" wx:key="skuId">
+        <text class="rank-index">{{index + 1}}</text>
+        <view class="rank-name">{{item.productName}} {{item.name}}</view>
+        <text class="rank-qty">x{{item.qty}}</text>
+      </view>
+      <view class="rank-row muted small" wx:if="{{!dashboard.topSkus.length}}">今日暂无销量数据</view>
+    </view>
+  </view>
+</view>

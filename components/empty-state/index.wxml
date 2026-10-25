@@ -1,0 +1,5 @@
+<view class="empty">
+  <text class="empty-icon">{{icon}}</text>
+  <view class="empty-text">{{text}}</view>
+  <view class="empty-sub" wx:if="{{sub}}">{{sub}}</view>
+</view>
